@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 97%;
+    --foreground: 225 40% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 40% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 40% 8%;
+    --primary: 227 83% 55%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 25% 93%;
+    --secondary-foreground: 225 40% 12%;
+    --muted: 220 25% 94%;
+    --muted-foreground: 220 10% 40%;
+    --accent: 220 25% 93%;
+    --accent-foreground: 225 40% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 227 83% 55%;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --tracking-normal: 0em;
+    --radius: 0.75rem;
+    --spacing: 0.25rem;
+  }
+
+  .dark {
+    --background: 226 40% 5%;
+    --foreground: 210 40% 98%;
+    --card: 226 32% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 226 32% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 227 90% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 25% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 225 25% 12%;
+    --muted-foreground: 220 12% 64%;
+    --accent: 225 25% 15%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 225 22% 16%;
+    --input: 225 22% 16%;
+    --ring: 227 90% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at top, black 25%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at top, black 25%, transparent 75%);
+  }
+
+  .hero-glow {
+    background: radial-gradient(60% 60% at 50% 0%, hsl(var(--primary) / 0.25), transparent 70%);
+  }
+
+  .rule-content {
+    @apply text-sm leading-7 text-muted-foreground;
+  }
+  .rule-content p {
+    @apply mb-3;
+  }
+  .rule-content ul {
+    @apply mb-3 list-disc space-y-1 pl-5;
+  }
+  .rule-content ol {
+    @apply mb-3 list-decimal space-y-1 pl-5;
+  }
+  .rule-content strong {
+    @apply font-semibold text-foreground;
+  }
+  .rule-content a {
+    @apply text-primary underline underline-offset-2;
+  }
+}
